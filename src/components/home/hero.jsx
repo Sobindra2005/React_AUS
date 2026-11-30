@@ -7,8 +7,14 @@ import {
     MessageCircle,
 } from "lucide-react";
 
+export default function FashionHero({ slide, currentIndex, maxIndex, setCurrentIndex, currentSlides }) {
+    function next() {
+        setCurrentIndex((p) => p + 1);
+    }
 
-export default function FashionHero({ slide, currentIndex, maxIndex }) {
+    function prev() {
+        setCurrentIndex((p) => p - 1)
+    }
 
     return (
         <main className="relative flex min-h-[calc(100vh-76px)] flex-1 items-center overflow-hidden">
@@ -81,7 +87,7 @@ export default function FashionHero({ slide, currentIndex, maxIndex }) {
 
                     {/* Static Slider Indicator */}
                     <div className="mt-11 flex items-center gap-[18px]">
-                        <div className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-[#d8d8d8] text-[#778394]">
+                        <div onClick={prev} className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-[#d8d8d8] text-[#778394]">
                             <ArrowLeft size={17} />
                         </div>
 
@@ -89,7 +95,7 @@ export default function FashionHero({ slide, currentIndex, maxIndex }) {
                             <span className="text-xl"> 0{currentIndex}/ {maxIndex}</span>
                         </div>
 
-                        <div className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-[#d8d8d8] text-[#778394]">
+                        <div onClick={next} className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-[#d8d8d8] text-[#778394]">
                             <ArrowRight size={17} />
                         </div>
                     </div>

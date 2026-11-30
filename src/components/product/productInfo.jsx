@@ -12,7 +12,6 @@ export function ProductInfo({ product }) {
     const variantList = sortVariant(productVariants)
 
     function selectVariant(size) {
-
         setSelectedSize(size)
     }
 
