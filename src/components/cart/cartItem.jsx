@@ -20,7 +20,17 @@ const TrashIcon = () => (
   </svg>
 );
 
-export function CartItem({ image, title, subtitle, price, quantity }) {
+export function CartItem({ image, title, subtitle, price, quantity, DeleteItem, id, updateQuantity }) {
+
+  function decreaseQuantity() {
+    updateQuantity(id, quantity - 1)
+  }
+
+  function increaseQuantity() {
+
+    updateQuantity(id, quantity + 1)
+  }
+
   return (
     <div className="flex items-center py-6 gap-4">
       {/* Product Info */}
@@ -38,6 +48,7 @@ export function CartItem({ image, title, subtitle, price, quantity }) {
       <div className="w-[130px] flex justify-center shrink-0">
         <div className="flex items-center justify-between w-[114px] h-9 px-3.5 border border-gray-200/90 rounded-full bg-white">
           <button
+            onClick={decreaseQuantity}
             type="button"
             className="text-gray-400 hover:text-gray-600 transition-colors cursor-pointer flex items-center justify-center p-0.5"
             aria-label="Decrease quantity"
@@ -47,7 +58,7 @@ export function CartItem({ image, title, subtitle, price, quantity }) {
           <span className="text-xs md:text-sm font-medium text-gray-800">{quantity}</span>
           <button
             type="button"
-         
+            onClick={increaseQuantity}
             className="text-gray-400 hover:text-gray-600 transition-colors cursor-pointer flex items-center justify-center p-0.5"
             aria-label="Increase quantity"
           >
@@ -65,7 +76,7 @@ export function CartItem({ image, title, subtitle, price, quantity }) {
       <div className="w-[60px] flex justify-center shrink-0">
         <button
           type="button"
-   
+          onClick={() => DeleteItem(id)}
           className="text-gray-400 hover:text-gray-600 transition-colors p-1 cursor-pointer"
           title="Remove item"
           aria-label="Remove item"

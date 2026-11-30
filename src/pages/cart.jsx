@@ -31,7 +31,33 @@ const initialItems = [
 ];
 
 export function Cart() {
-    const [items, setItems] = useState(initialItems);
+    const savedItems = JSON.parse(localStorage.getItem("items"))
+
+    const [items, setItems] = useState(savedItems);
+
+    function DeleteItem(id) {
+        const newItems = items.filter((item) => item.id !== id);
+        setItems(newItems)
+
+        localStorage.setItem("items", JSON.stringify(newItems))
+    }
+
+    function updateQuantity(id, newQuanity) {
+        if (newQuanity < 0) {
+            DeleteItem(id)
+            return;
+        }
+        const newItems = items.map((item) => {
+            if (item.id === id) {
+                return { ...item, quantity: newQuanity }
+            }
+            return item;
+        })
+
+        setItems(newItems)
+
+        localStorage.setItem("items", JSON.stringify(newItems))
+    }
 
     // Calculations
     const subTotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
@@ -71,6 +97,8 @@ export function Cart() {
                                 {items.length > 0 ? (
                                     items.map(item => (
                                         <CartItem
+                                            DeleteItem={DeleteItem}
+                                            updateQuantity={updateQuantity}
                                             key={item.id}
                                             {...item}
                                         />

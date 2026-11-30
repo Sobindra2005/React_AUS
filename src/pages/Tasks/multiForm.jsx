@@ -1,25 +1,31 @@
-
 import { useState } from "react";
 
 export const MultiStepForm = () => {
     // TODO 1: Create a state to track the current step.
     // Hint: The initial step should be 1.
+    const [step, setStep] = useState(1)
 
     // TODO 2: Create an object state to store all form fields.
     // Fields: name, email, phone, country, city,
     // address, username, password.
     // Hint: Initialize each field with an empty string.
+    const [form, setForm] = useState({
+        name: '',
+        email: '',
+        phone: '',
+        country: '',
+        city: '',
+        address: '',
+        username: '',
+        password: ''
+    })
+
+    console.log(form)
 
     const steps = ["Personal", "Address", "Account"];
 
     const inputClass =
         "w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
-
-    const handleChange = (e) => {
-        // TODO 3: Update the corresponding form field.
-        // Hint: Extract name and value from e.target.
-        // Use the spread operator and computed property name.
-    };
 
     const handleNext = () => {
         // TODO 4: Move to the next step.
@@ -45,7 +51,7 @@ export const MultiStepForm = () => {
     const renderStep = () => {
         // TODO 8: Replace 1 with the current step state.
 
-        switch (1) {
+        switch (step) {
             case 1:
                 return (
                     <div className="space-y-4">
@@ -62,7 +68,11 @@ export const MultiStepForm = () => {
                             </label>
                             <input
                                 type="text"
+                                value={form.name}
                                 name="name"
+                                onChange={(e) => setForm((prev) => {
+                                    return { ...prev, name: e.target.value }
+                                })}
                                 placeholder="Enter your full name"
                                 className={inputClass}
                             />
