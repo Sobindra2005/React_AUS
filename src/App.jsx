@@ -1,10 +1,4 @@
 import './App.css'
-import { product } from './data'
-import { ProductDetails } from './pages/productDetails'
-import { HomePage } from './pages/home'
-import { Cart } from './pages/cart'
-import { Header } from './components/header'
-import Login from './pages/login'
 import MultiStepForm from './pages/Tasks/multiForm'
 
 function App() {
