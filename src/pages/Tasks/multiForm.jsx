@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const IntialValues = {
     name: '',
@@ -20,10 +20,35 @@ export const MultiStepForm = () => {
     // Fields: name, email, phone, country, city,
     // address, username, password.
     // Hint: Initialize each field with an empty string.
-    const [form, setForm] = useState(IntialValues)
-    const [errors, setErrors] = useState("")
+    const [form, setForm] = useState(IntialValues);
+    const [errors, setErrors] = useState("");
+
+    const name = useRef("ram");
+    const inputElement = useRef(null)
+
+    useEffect(() => {
+        console.log('first render')
+        name.current = "hariiiii"
+
+    }, [])
+
+    console.log("use Ref value:", name, inputElement)
 
     const steps = ["Personal", "Address", "Account"];
+
+    useEffect(() => {
+        console.log("this is running !!!");
+        console.log(inputElement)
+
+        inputElement.current.focus()
+
+
+        return () => {
+            console.log("cleanup code ")
+        }
+    }, [form])
+
+
 
     const inputClass =
         "w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
@@ -58,6 +83,8 @@ export const MultiStepForm = () => {
 
         setStep((prev) => Math.min(prev + 1, 3))
         setErrors('')
+        console.log(inputElement)
+
 
     };
 
@@ -79,7 +106,7 @@ export const MultiStepForm = () => {
             }
         }
 
-        console.log("submitted values:",form)
+        console.log("submitted values:", form)
 
         // TODO 7: Reset the form and return to step 1.
         setForm(IntialValues);
@@ -105,6 +132,7 @@ export const MultiStepForm = () => {
                                 Full Name
                             </label>
                             <input
+                                ref={inputElement}
                                 type="text"
                                 value={form.name}
                                 name="name"
@@ -170,6 +198,7 @@ export const MultiStepForm = () => {
                                 City
                             </label>
                             <input
+
                                 value={form.city}
                                 onChange={handleChange}
                                 type="text"

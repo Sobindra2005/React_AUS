@@ -1,6 +1,3 @@
-
-import { useState, useEffect, useRef } from "react";
-
 export const OTPVerification = () => {
   // TODO 1: Create a countdown state.
   // Initial value: 30 seconds.
