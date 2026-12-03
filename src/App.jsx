@@ -8,6 +8,7 @@ import StudyNest from './pages/studyNest/studyNestHome.jsx'
 import OTPVerification from './pages/Tasks/otpVerification.jsx'
 import MultiStepForm from './pages/Tasks/multiForm.jsx'
 import { Layout } from './layout.jsx'
+import NotFound from './components/notFound.jsx'
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
             } />
             <Route path='product/vintage-mens-3d-coogi-style-black-gray-sweater-xl-h338' element={<ProductDetails product={product} />} />
           </Route>
+          <Route path='*' element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </>
