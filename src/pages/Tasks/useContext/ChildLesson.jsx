@@ -1,10 +1,4 @@
-import { useContext } from "react";
-import { RandomContext } from "./randomProvider";
-
-export function ChildLesson({ name }) {
-
-  const { highlight } = useContext(RandomContext)
-
+export function ChildLesson({ name, highlight }) {
   const isHighlighted = name === highlight;
 
   return (
