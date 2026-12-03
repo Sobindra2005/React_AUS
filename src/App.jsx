@@ -1,14 +1,33 @@
+import { BrowserRouter, Route, Routes } from 'react-router'
 import './App.css'
-import OTPVerification from './pages/Tasks/otpVerification'
+import { ProductDetails } from './pages/productDetails'
+import { product } from './data.js'
+import { HomePage } from './pages/home.jsx'
+import { IntialView } from './pages/index.jsx'
+import StudyNest from './pages/studyNest/studyNestHome.jsx'
+import OTPVerification from './pages/Tasks/otpVerification.jsx'
+import MultiStepForm from './pages/Tasks/multiForm.jsx'
+import { Layout } from './layout.jsx'
 
 function App() {
   return (
-    <section className="relative flex min-h-screen w-full flex-col overflow-hidden bg-primary font-sans text-[#191919]">
-      {/* <ProductDetails product={product}/> */}
-      {/* <HomePage /> */}
-      {/* Navbar */}
-      <OTPVerification />
-    </section>
+    <>
+      <BrowserRouter>
+        {/* <Navbar /> */}
+        <Routes>
+          <Route path='' element={<IntialView />} />
+          <Route path='/study-nest' element={<StudyNest />} />
+          <Route path='/otp' element={<OTPVerification />} />
+          <Route path='multi-form' element={<MultiStepForm />} />
+          <Route path='/vouge' element={<Layout />}>
+            <Route path='' element={
+              <HomePage />
+            } />
+            <Route path='product/vintage-mens-3d-coogi-style-black-gray-sweater-xl-h338' element={<ProductDetails product={product} />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </>
   )
 }
 

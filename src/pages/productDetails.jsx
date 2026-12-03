@@ -6,7 +6,6 @@ export function ProductDetails({ product }) {
 
     return (
         <>
-            <Header />
             <main className=" max-w-area mx-auto">
                 <ProductInfo product={product} />
             </main>

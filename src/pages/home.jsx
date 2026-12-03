@@ -9,9 +9,6 @@ export function HomePage() {
 
     return (
         <>
-            {/* Navbar */}
-            <Header />
-
             {/* hero section */}
             <FashionHero currentSlides={currentSlides} setCurrentIndex={setCurrentIndex} slide={heroSlides[currentSlides]} currentIndex={currentSlides + 1} maxIndex={heroSlides.length} />
         </>

@@ -1,8 +1,9 @@
 import "./studynest.css"
-import Features from '../components/features'
-import Footer from '../components/footer'
-import Header from '../../components/header'
-import Hero from '../components/hero'
+import Features from '../../components/studyNest/features'
+import Footer from '../../components/studyNest/footer'
+import Header from '../../components/studyNest/header'
+import Hero from '../../components/studyNest/hero'
+import { Link } from "react-router"
 
 export default function StudyNest() {
     return (
