@@ -1,5 +1,5 @@
 import './App.css'
-import MultiStepForm from './pages/Tasks/multiForm'
+import OTPVerification from './pages/Tasks/otpVerification'
 
 function App() {
   return (
@@ -7,7 +7,7 @@ function App() {
       {/* <ProductDetails product={product}/> */}
       {/* <HomePage /> */}
       {/* Navbar */}
-      <MultiStepForm />
+      <OTPVerification />
     </section>
   )
 }
