@@ -20,7 +20,7 @@ function App() {
           <Route path='/otp' element={<OTPVerification />} />
           <Route path='multi-form' element={<MultiStepForm />} />
           <Route path='/vouge' element={<Layout />}>
-            <Route path='' element={
+            <Route index element={
               <HomePage />
             } />
             <Route path='product/vintage-mens-3d-coogi-style-black-gray-sweater-xl-h338' element={<ProductDetails product={product} />} />
