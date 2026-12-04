@@ -31,6 +31,14 @@ const projects = [
         path: '/vouge'
 
     },
+    {
+        id: 5,
+        name: "Academy",
+        description: "A Learning platform",
+        category: "Instituion",
+        path: '/academy'
+
+    }
 ];
 
 export function IntialView() {

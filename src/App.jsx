@@ -9,6 +9,7 @@ import OTPVerification from './pages/Tasks/otpVerification.jsx'
 import MultiStepForm from './pages/Tasks/multiForm.jsx'
 import { Layout } from './layout.jsx'
 import NotFound from './components/notFound.jsx'
+import { AcademyPage } from './pages/Tasks/AcademyPage.jsx'
 
 function App() {
   return (
@@ -23,9 +24,11 @@ function App() {
           <Route path='/vouge' element={<Layout />}>
             <Route index element={
               <HomePage />
-            } />
+            }
+            />
             <Route path='product/vintage-mens-3d-coogi-style-black-gray-sweater-xl-h338' element={<ProductDetails product={product} />} />
           </Route>
+          <Route path='/academy' element={<AcademyPage />} />
           <Route path='*' element={<NotFound />} />
         </Routes>
       </BrowserRouter>

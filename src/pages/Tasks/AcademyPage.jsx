@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { ParentSections } from './ParentSections';
+import { ParentSections } from '../../components/academyPage/ParentSections';
 
 const sectionColors = ['bg-amber-50', 'bg-sky-50', 'bg-emerald-50'];
 const lessons = [
