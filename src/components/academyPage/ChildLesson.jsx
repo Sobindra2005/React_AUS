@@ -1,4 +1,8 @@
-export function ChildLesson({ name, highlight }) {
+import { useContext } from "react";
+import { AcademyContext } from "../../lib/hooks";
+
+export function ChildLesson({ name }) {
+  const {highlight}= useContext(AcademyContext)
   const isHighlighted = name === highlight;
 
   return (

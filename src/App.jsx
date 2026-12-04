@@ -10,12 +10,13 @@ import MultiStepForm from './pages/Tasks/multiForm.jsx'
 import { Layout } from './layout.jsx'
 import NotFound from './components/notFound.jsx'
 import { AcademyPage } from './pages/Tasks/AcademyPage.jsx'
+import { AcademyProvider } from './lib/hooks.jsx'
 
 function App() {
   return (
     <>
+      {/* <Navbar /> */}
       <BrowserRouter>
-        {/* <Navbar /> */}
         <Routes>
           <Route path='' element={<IntialView />} />
           <Route path='/study-nest' element={<StudyNest />} />
@@ -28,7 +29,10 @@ function App() {
             />
             <Route path='product/vintage-mens-3d-coogi-style-black-gray-sweater-xl-h338' element={<ProductDetails product={product} />} />
           </Route>
-          <Route path='/academy' element={<AcademyPage />} />
+          <Route path='/academy' element={
+            <AcademyProvider>
+              <AcademyPage />
+            </AcademyProvider>} />
           <Route path='*' element={<NotFound />} />
         </Routes>
       </BrowserRouter>
