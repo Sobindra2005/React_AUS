@@ -11,6 +11,7 @@ import { Layout } from './layout.jsx'
 import NotFound from './components/notFound.jsx'
 import { AcademyPage } from './pages/Tasks/AcademyPage.jsx'
 import { AcademyProvider } from './lib/hooks.jsx'
+import { SearchPage } from './pages/search.jsx'
 
 function App() {
   return (
@@ -27,12 +28,14 @@ function App() {
               <HomePage />
             }
             />
-            <Route path='product/vintage-mens-3d-coogi-style-black-gray-sweater-xl-h338' element={<ProductDetails product={product} />} />
+            <Route path='search' element={<SearchPage />} />
+            <Route path='product/:slug' element={<ProductDetails product={product} />} />
           </Route>
           <Route path='/academy' element={
             <AcademyProvider>
               <AcademyPage />
-            </AcademyProvider>} />
+            </AcademyProvider>
+          } />
           <Route path='*' element={<NotFound />} />
         </Routes>
       </BrowserRouter>

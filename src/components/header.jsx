@@ -1,17 +1,19 @@
 import {
-  Search,
-  ShoppingCart,
-  User
+    Search,
+    ShoppingCart,
+    User
 } from 'lucide-react'
+import { Link, useNavigate } from 'react-router'
 
 export function Header() {
+    const navigate = useNavigate()
     return (
         <header className="relative z-20 h-19 shrink-0 border-b border-gray-100 bg-primary">
             <div className="mx-auto flex h-full max-w-area items-center justify-between px-5">
 
-                <a href="/" className="logo">
+                <Link to="/vouge" className="logo">
                     VOGUE.
-                </a>
+                </Link>
 
                 <nav className="hidden items-center gap-7 md:flex">
                     {["Home", "Shop", "Categories", "Events", "Blog"].map((item, index) => (
@@ -27,7 +29,7 @@ export function Header() {
                 </nav>
 
                 <div className="flex items-center gap-5 text-[#687080]">
-                    <button aria-label="Search">
+                    <button onClick={() =>navigate('/vouge/search')} aria-label="Search">
                         <Search size={21} />
                     </button>
 
